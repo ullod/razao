@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade: Razão e Proporção - Banca Exata</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            /* Cores Principais */
+            --primary-color: #fac95f;
+            --secondary-color: #00bf63;
+            --accent-color: #b3d8dd;
+            --tertiary-color: #f0c36f;
+            
+            /* Cores Neutras */
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --white: #ffffff;
+            --gray-light: #f8f9fa;
+            --gray-medium: #6c757d;
+            --gray-dark: #495057;
+            
+            /* Gradientes */
+            --gradient-primary: linear-gradient(135deg, #fac95f 0%, #f0c36f 100%);
+            --gradient-secondary: linear-gradient(135deg, #00bf63 0%, #00a055 100%);
+            --gradient-accent: linear-gradient(135deg, #b3d8dd 0%, #9bc5ca 100%);
+            
+            /* Espaçamentos */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-xxl: 4rem;
+            
+            /* Bordas */
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 16px;
+            --border-radius-xl: 24px;
+            
+            /* Sombras */
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.1);
+            
+            /* Transições */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--gray-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+        }
+
+        .header {
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+            padding: var(--spacing-xxl) 0;
+            margin-bottom: var(--spacing-xxl);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .resumo-section {
+            margin-bottom: var(--spacing-xxl);
+        }
+
+        .resumo-card {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .card-header {
+            background: var(--gradient-primary);
+            padding: var(--spacing-lg);
+            color: var(--dark-color);
+        }
+
+        .card-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .card-content {
+            padding: var(--spacing-lg);
+        }
+
+        .formula-box {
+            background: rgba(250, 201, 95, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            border-radius: var(--border-radius-sm);
+        }
+
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .exemplo {
+            background: rgba(0, 191, 99, 0.1);
+            border-left: 4px solid var(--secondary-color);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            border-radius: var(--border-radius-sm);
+        }
+
+        .dica {
+            background: rgba(240, 195, 111, 0.1);
+            border-left: 4px solid var(--tertiary-color);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            border-radius: var(--border-radius-sm);
+        }
+
+        .questao-card {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-lg);
+            overflow: hidden;
+            transition: transform var(--transition-normal);
+        }
+
+        .questao-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .questao-header {
+            background: var(--gradient-secondary);
+            padding: var(--spacing-lg);
+            color: white;
+        }
+
+        .questao-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .questao-tags {
+            display: flex;
+            gap: var(--spacing-xs);
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .questao-content {
+            padding: var(--spacing-lg);
+        }
+
+        .alternativas {
+            margin: var(--spacing-lg) 0;
+        }
+
+        .alternativa {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-md);
+            margin: var(--spacing-sm) 0;
+            border: 2px solid var(--light-color);
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .alternativa:hover {
+            border-color: var(--accent-color);
+            background: rgba(179, 216, 221, 0.1);
+        }
+
+        .alternativa input[type="radio"] {
+            margin-right: var(--spacing-sm);
+            transform: scale(1.2);
+        }
+
+        .btn-resposta {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--border-radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .btn-resposta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-confirmar {
+            background: var(--gradient-primary);
+            color: var(--dark-color);
+            border: none;
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--border-radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .btn-confirmar:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feedback {
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            margin: var(--spacing-md) 0;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .feedback.correto {
+            background: rgba(0, 191, 99, 0.1);
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            display: block;
+        }
+
+        .feedback.errado {
+            background: rgba(220, 53, 69, 0.1);
+            border: 2px solid #dc3545;
+            color: #dc3545;
+            display: block;
+        }
+
+        .resposta-comentada {
+            background: rgba(240, 195, 111, 0.1);
+            border-left: 4px solid var(--tertiary-color);
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+            border-radius: var(--border-radius-sm);
+            display: none;
+        }
+
+        .resposta-comentada.mostrar {
+            display: block;
+        }
+
+        .gabarito {
+            background: rgba(0, 191, 99, 0.1);
+            border-left: 4px solid var(--secondary-color);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            border-radius: var(--border-radius-sm);
+        }
+
+        .explicacao {
+            margin: var(--spacing-md) 0;
+        }
+
+        .explicacao h4 {
+            color: var(--dark-color);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .explicacao p {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .passo {
+            background: var(--white);
+            padding: var(--spacing-md);
+            margin: var(--spacing-sm) 0;
+            border-radius: var(--border-radius-sm);
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .contato {
+            background: var(--gradient-accent);
+            padding: var(--spacing-xl);
+            text-align: center;
+            border-radius: var(--border-radius-lg);
+            margin-top: var(--spacing-xxl);
+        }
+
+        .contato h3 {
+            color: var(--dark-color);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .contato a {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 var(--spacing-sm);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--spacing-md);
+            }
+            
+            .header {
+                padding: var(--spacing-xl) 0;
+            }
+            
+            .questao-tags {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-calculator"></i> Atividade: Razão e Proporção</h1>
+            <p>10 questões progressivas com gabarito comentado</p>
+        </header>
+
+        <section class="resumo-section">
+            <div class="resumo-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-book"></i> Resumo Teórico</h2>
+                </div>
+                <div class="card-content">
+                    <p><strong>Razão:</strong> É a comparação entre duas grandezas através de uma divisão. Representamos como a/b ou a:b.</p>
+                    
+                    <div class="formula-box">
+                        <p><strong>Fórmula da Razão:</strong> <span class="formula">Razão = a/b</span></p>
+                    </div>
+
+                    <p><strong>Proporção:</strong> É a igualdade entre duas razões. Se a/b = c/d, então temos uma proporção.</p>
+                    
+                    <div class="formula-box">
+                        <p><strong>Propriedade Fundamental:</strong> <span class="formula">a × d = b × c</span></p>
+                    </div>
+
+                    <div class="exemplo">
+                        <h4>Exemplo:</h4>
+                        <p>Se 2/3 = 4/6, então 2 × 6 = 3 × 4 (12 = 12) ✓</p>
+                    </div>
+
+                    <div class="dica">
+                        <h4><i class="fas fa-lightbulb"></i> Dica:</h4>
+                        <p>Em problemas de proporção, sempre identifique as grandezas que variam juntas e as que são constantes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="questoes-section">
+            <!-- Questão 1 - Básica -->
+            <div class="questao-card" data-questao="1">
+                <div class="questao-header">
+                    <h3>Questão 1 - Banca Exata</h3>
+                    <div class="questao-tags">
+                        <span class="tag">Razão Simples</span>
+                        <span class="tag">Razão</span>
+                    </div>
+                </div>
+                <div class="questao-content">
+                    <p>Em uma turma de 30 alunos, 18 são meninas. Qual é a razão entre o número de meninas e o total de alunos?</p>
+                    <div class="alternativas">
+                        <label class="alternativa">
+                            <input type="radio" name="q1" value="a">
+                            <span>A) 3/5</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q1" value="b">
+                            <span>B) 2/5</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q1" value="c">
+                            <span>C) 3/2</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q1" value="d">
+                            <span>D) 5/3</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q1" value="e">
+                            <span>E) 2/3</span>
+                        </label>
+                    </div>
+                    <button class="btn-confirmar" onclick="confirmarResposta(1, 'a')">Confirmar Resposta</button>
+                    <div class="feedback" id="feedback1"></div>
+                    <button class="btn-resposta" onclick="mostrarResposta(1)" style="display: none;">Ver Resposta</button>
+                    <div class="resposta-comentada" id="resposta1">
+                        <div class="gabarito">
+                            <strong>Gabarito: A) 3/5</strong>
+                        </div>
+                        <div class="explicacao">
+                            <h4>Resolução:</h4>
+                            <div class="passo">
+                                <strong>Passo 1:</strong> Identificar os dados<br>
+                                • Total de alunos: 30<br>
+                                • Número de meninas: 18
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 2:</strong> Calcular a razão<br>
+                                Razão = meninas / total = 18/30
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 3:</strong> Simplificar a fração<br>
+                                18/30 = (18÷6)/(30÷6) = 3/5
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 2 - Básica -->
+            <div class="questao-card" data-questao="2">
+                <div class="questao-header">
+                    <h3>Questão 2 - Banca Exata</h3>
+                    <div class="questao-tags">
+                        <span class="tag">Proporção Simples</span>
+                        <span class="tag">Razão</span>
+                    </div>
+                </div>
+                <div class="questao-content">
+                    <p>Se 3/4 = x/12, qual é o valor de x?</p>
+                    <div class="alternativas">
+                        <label class="alternativa">
+                            <input type="radio" name="q2" value="a">
+                            <span>A) 6</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q2" value="b">
+                            <span>B) 8</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q2" value="c">
+                            <span>C) 9</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q2" value="d">
+                            <span>D) 10</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q2" value="e">
+                            <span>E) 12</span>
+                        </label>
+                    </div>
+                    <button class="btn-confirmar" onclick="confirmarResposta(2, 'c')">Confirmar Resposta</button>
+                    <div class="feedback" id="feedback2"></div>
+                    <button class="btn-resposta" onclick="mostrarResposta(2)" style="display: none;">Ver Resposta</button>
+                    <div class="resposta-comentada" id="resposta2">
+                        <div class="gabarito">
+                            <strong>Gabarito: C) 9</strong>
+                        </div>
+                        <div class="explicacao">
+                            <h4>Resolução:</h4>
+                            <div class="passo">
+                                <strong>Passo 1:</strong> Aplicar a propriedade fundamental das proporções<br>
+                                3/4 = x/12
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 2:</strong> Multiplicar em cruz<br>
+                                3 × 12 = 4 × x<br>
+                                36 = 4x
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 3:</strong> Isolar x<br>
+                                x = 36/4 = 9
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 3 - Intermediária -->
+            <div class="questao-card" data-questao="3">
+                <div class="questao-header">
+                    <h3>Questão 3 - Banca Exata</h3>
+                    <div class="questao-tags">
+                        <span class="tag">Regra de Três</span>
+                        <span class="tag">Proporção</span>
+                    </div>
+                </div>
+                <div class="questao-content">
+                    <p>Um carro percorre 240 km em 3 horas. Mantendo a mesma velocidade, quantos quilômetros ele percorrerá em 5 horas?</p>
+                    <div class="alternativas">
+                        <label class="alternativa">
+                            <input type="radio" name="q3" value="a">
+                            <span>A) 360 km</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q3" value="b">
+                            <span>B) 380 km</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q3" value="c">
+                            <span>C) 400 km</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q3" value="d">
+                            <span>D) 420 km</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q3" value="e">
+                            <span>E) 450 km</span>
+                        </label>
+                    </div>
+                    <button class="btn-confirmar" onclick="confirmarResposta(3, 'c')">Confirmar Resposta</button>
+                    <div class="feedback" id="feedback3"></div>
+                    <button class="btn-resposta" onclick="mostrarResposta(3)" style="display: none;">Ver Resposta</button>
+                    <div class="resposta-comentada" id="resposta3">
+                        <div class="gabarito">
+                            <strong>Gabarito: C) 400 km</strong>
+                        </div>
+                        <div class="explicacao">
+                            <h4>Resolução:</h4>
+                            <div class="passo">
+                                <strong>Passo 1:</strong> Identificar as grandezas<br>
+                                • Distância (km) e Tempo (h) são diretamente proporcionais
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 2:</strong> Montar a regra de três<br>
+                                240 km → 3 h<br>
+                                x km → 5 h
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 3:</strong> Resolver a proporção<br>
+                                240/3 = x/5<br>
+                                80 = x/5<br>
+                                x = 80 × 5 = 400 km
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 4 - Intermediária -->
+            <div class="questao-card" data-questao="4">
+                <div class="questao-header">
+                    <h3>Questão 4 - Banca Exata</h3>
+                    <div class="questao-tags">
+                        <span class="tag">Proporção Inversa</span>
+                        <span class="tag">Proporção</span>
+                    </div>
+                </div>
+                <div class="questao-content">
+                    <p>8 operários constroem uma casa em 15 dias. Em quantos dias 12 operários construirão a mesma casa?</p>
+                    <div class="alternativas">
+                        <label class="alternativa">
+                            <input type="radio" name="q4" value="a">
+                            <span>A) 8 dias</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q4" value="b">
+                            <span>B) 9 dias</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q4" value="c">
+                            <span>C) 10 dias</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q4" value="d">
+                            <span>D) 12 dias</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q4" value="e">
+                            <span>E) 15 dias</span>
+                        </label>
+                    </div>
+                    <button class="btn-confirmar" onclick="confirmarResposta(4, 'c')">Confirmar Resposta</button>
+                    <div class="feedback" id="feedback4"></div>
+                    <button class="btn-resposta" onclick="mostrarResposta(4)" style="display: none;">Ver Resposta</button>
+                    <div class="resposta-comentada" id="resposta4">
+                        <div class="gabarito">
+                            <strong>Gabarito: C) 10 dias</strong>
+                        </div>
+                        <div class="explicacao">
+                            <h4>Resolução:</h4>
+                            <div class="passo">
+                                <strong>Passo 1:</strong> Identificar o tipo de proporção<br>
+                                • Número de operários e tempo são inversamente proporcionais<br>
+                                • Mais operários = menos tempo
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 2:</strong> Montar a regra de três inversa<br>
+                                8 operários → 15 dias<br>
+                                12 operários → x dias
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 3:</strong> Resolver (invertendo uma das razões)<br>
+                                8/12 = x/15<br>
+                                2/3 = x/15<br>
+                                3x = 30<br>
+                                x = 10 dias
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 5 - Intermediária -->
+            <div class="questao-card" data-questao="5">
+                <div class="questao-header">
+                    <h3>Questão 5 - Banca Exata</h3>
+                    <div class="questao-tags">
+                        <span class="tag">Divisão Proporcional</span>
+                        <span class="tag">Proporção</span>
+                    </div>
+                </div>
+                <div class="questao-content">
+                    <p>Três sócios investiram R$ 12.000, R$ 18.000 e R$ 30.000 em uma empresa. Se o lucro foi de R$ 24.000, quanto cada sócio receberá?</p>
+                    <div class="alternativas">
+                        <label class="alternativa">
+                            <input type="radio" name="q5" value="a">
+                            <span>A) R$ 4.800, R$ 7.200, R$ 12.000</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q5" value="b">
+                            <span>B) R$ 5.000, R$ 7.500, R$ 11.500</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q5" value="c">
+                            <span>C) R$ 4.000, R$ 6.000, R$ 14.000</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q5" value="d">
+                            <span>D) R$ 6.000, R$ 9.000, R$ 9.000</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q5" value="e">
+                            <span>E) R$ 3.600, R$ 5.400, R$ 15.000</span>
+                        </label>
+                    </div>
+                    <button class="btn-confirmar" onclick="confirmarResposta(5, 'a')">Confirmar Resposta</button>
+                    <div class="feedback" id="feedback5"></div>
+                    <button class="btn-resposta" onclick="mostrarResposta(5)" style="display: none;">Ver Resposta</button>
+                    <div class="resposta-comentada" id="resposta5">
+                        <div class="gabarito">
+                            <strong>Gabarito: A) R$ 4.800, R$ 7.200, R$ 12.000</strong>
+                        </div>
+                        <div class="explicacao">
+                            <h4>Resolução:</h4>
+                            <div class="passo">
+                                <strong>Passo 1:</strong> Calcular o total investido<br>
+                                Total = 12.000 + 18.000 + 30.000 = 60.000
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 2:</strong> Calcular a razão de cada sócio<br>
+                                Sócio A: 12.000/60.000 = 1/5<br>
+                                Sócio B: 18.000/60.000 = 3/10<br>
+                                Sócio C: 30.000/60.000 = 1/2
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 3:</strong> Calcular o lucro de cada um<br>
+                                Sócio A: 24.000 × 1/5 = 4.800<br>
+                                Sócio B: 24.000 × 3/10 = 7.200<br>
+                                Sócio C: 24.000 × 1/2 = 12.000
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 6 - Avançada -->
+            <div class="questao-card" data-questao="6">
+                <div class="questao-header">
+                    <h3>Questão 6 - Banca Exata (Nível Avançado)</h3>
+                    <div class="questao-tags">
+                        <span class="tag">Escala</span>
+                        <span class="tag">Avançado</span>
+                    </div>
+                </div>
+                <div class="questao-content">
+                    <p>Em um mapa, a distância entre duas cidades é de 8 cm. Se a escala do mapa é 1:500.000, qual é a distância real entre essas cidades?</p>
+                    <div class="alternativas">
+                        <label class="alternativa">
+                            <input type="radio" name="q6" value="a">
+                            <span>A) 40 km</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q6" value="b">
+                            <span>B) 50 km</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q6" value="c">
+                            <span>C) 60 km</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q6" value="d">
+                            <span>D) 80 km</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q6" value="e">
+                            <span>E) 100 km</span>
+                        </label>
+                    </div>
+                    <button class="btn-resposta" onclick="mostrarResposta(6)">Ver Resposta</button>
+                    <div class="resposta-comentada" id="resposta6">
+                        <div class="gabarito">
+                            <strong>Gabarito: A) 40 km</strong>
+                        </div>
+                        <div class="explicacao">
+                            <h4>Resolução:</h4>
+                            <div class="passo">
+                                <strong>Passo 1:</strong> Entender a escala<br>
+                                Escala 1:500.000 significa que 1 cm no mapa = 500.000 cm na realidade
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 2:</strong> Calcular a distância real<br>
+                                Distância real = 8 cm × 500.000 = 4.000.000 cm
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 3:</strong> Converter para km<br>
+                                4.000.000 cm = 40.000 m = 40 km
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 7 -->
+            <div class="questao-card" data-questao="7">
+                <div class="questao-header">
+                    <h3>Questão 7 - Banca Exata</h3>
+                    <div class="questao-tags">
+                        <span class="tag">Regra de Três</span>
+                        <span class="tag">Porcentagem</span>
+                    </div>
+                </div>
+                <div class="questao-content">
+                    <p>Uma loja vendeu 120 camisetas em um dia. Se isso representa 15% do total de camisetas que a loja tinha, quantas camisetas a loja tinha no total?</p>
+                    <div class="alternativas">
+                        <label class="alternativa">
+                            <input type="radio" name="q7" value="a">
+                            <span>A) 600 camisetas</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q7" value="b">
+                            <span>B) 700 camisetas</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q7" value="c">
+                            <span>C) 800 camisetas</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q7" value="d">
+                            <span>D) 900 camisetas</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q7" value="e">
+                            <span>E) 1000 camisetas</span>
+                        </label>
+                    </div>
+                    <button class="btn-confirmar" onclick="confirmarResposta(7, 'c')">Confirmar Resposta</button>
+                    <div class="feedback" id="feedback7"></div>
+                    <button class="btn-resposta" onclick="mostrarResposta(7)" style="display: none;">Ver Resposta</button>
+                    <div class="resposta-comentada" id="resposta7">
+                        <div class="gabarito">
+                            <strong>Gabarito: C) 800 camisetas</strong>
+                        </div>
+                        <div class="explicacao">
+                            <h4>Resolução:</h4>
+                            <div class="passo">
+                                <strong>Passo 1:</strong> Identificar os dados<br>
+                                • 120 camisetas = 15% do total<br>
+                                • Total = ?
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 2:</strong> Montar a regra de três<br>
+                                120 camisetas → 15%<br>
+                                x camisetas → 100%
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 3:</strong> Resolver<br>
+                                120/15 = x/100<br>
+                                8 = x/100<br>
+                                x = 8 × 100 = 800 camisetas
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 8 -->
+            <div class="questao-card" data-questao="8">
+                <div class="questao-header">
+                    <h3>Questão 8 - Banca Exata</h3>
+                    <div class="questao-tags">
+                        <span class="tag">Escala</span>
+                        <span class="tag">Medidas</span>
+                    </div>
+                </div>
+                <div class="questao-content">
+                    <p>Em um mapa, a distância entre duas cidades é de 6 cm. Se a escala do mapa é 1:200.000, qual é a distância real entre essas cidades em quilômetros?</p>
+                    <div class="alternativas">
+                        <label class="alternativa">
+                            <input type="radio" name="q8" value="a">
+                            <span>A) 8 km</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q8" value="b">
+                            <span>B) 10 km</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q8" value="c">
+                            <span>C) 12 km</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q8" value="d">
+                            <span>D) 15 km</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q8" value="e">
+                            <span>E) 20 km</span>
+                        </label>
+                    </div>
+                    <button class="btn-confirmar" onclick="confirmarResposta(8, 'c')">Confirmar Resposta</button>
+                    <div class="feedback" id="feedback8"></div>
+                    <button class="btn-resposta" onclick="mostrarResposta(8)" style="display: none;">Ver Resposta</button>
+                    <div class="resposta-comentada" id="resposta8">
+                        <div class="gabarito">
+                            <strong>Gabarito: C) 12 km</strong>
+                        </div>
+                        <div class="explicacao">
+                            <h4>Resolução:</h4>
+                            <div class="passo">
+                                <strong>Passo 1:</strong> Entender a escala<br>
+                                Escala 1:200.000 significa que 1 cm no mapa = 200.000 cm na realidade
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 2:</strong> Calcular a distância real<br>
+                                Distância real = 6 cm × 200.000 = 1.200.000 cm
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 3:</strong> Converter para km<br>
+                                1.200.000 cm = 12.000 m = 12 km
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 9 -->
+            <div class="questao-card" data-questao="9">
+                <div class="questao-header">
+                    <h3>Questão 9 - Banca Exata</h3>
+                    <div class="questao-tags">
+                        <span class="tag">Razão</span>
+                        <span class="tag">Interpretação</span>
+                    </div>
+                </div>
+                <div class="questao-content">
+                    <p>Em uma turma, a razão entre meninos e meninas é 2:3. Se há 15 meninas na turma, quantos meninos há?</p>
+                    <div class="alternativas">
+                        <label class="alternativa">
+                            <input type="radio" name="q9" value="a">
+                            <span>A) 8 meninos</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q9" value="b">
+                            <span>B) 9 meninos</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q9" value="c">
+                            <span>C) 10 meninos</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q9" value="d">
+                            <span>D) 12 meninos</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q9" value="e">
+                            <span>E) 15 meninos</span>
+                        </label>
+                    </div>
+                    <button class="btn-confirmar" onclick="confirmarResposta(9, 'c')">Confirmar Resposta</button>
+                    <div class="feedback" id="feedback9"></div>
+                    <button class="btn-resposta" onclick="mostrarResposta(9)" style="display: none;">Ver Resposta</button>
+                    <div class="resposta-comentada" id="resposta9">
+                        <div class="gabarito">
+                            <strong>Gabarito: C) 10 meninos</strong>
+                        </div>
+                        <div class="explicacao">
+                            <h4>Resolução:</h4>
+                            <div class="passo">
+                                <strong>Passo 1:</strong> Identificar a razão<br>
+                                Meninos : Meninas = 2 : 3
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 2:</strong> Montar a proporção<br>
+                                Se há 15 meninas, então:<br>
+                                2/3 = x/15
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 3:</strong> Resolver<br>
+                                2 × 15 = 3 × x<br>
+                                30 = 3x<br>
+                                x = 30/3 = 10 meninos
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 10 -->
+            <div class="questao-card" data-questao="10">
+                <div class="questao-header">
+                    <h3>Questão 10 - Banca Exata</h3>
+                    <div class="questao-tags">
+                        <span class="tag">Proporção</span>
+                        <span class="tag">Regra de Três</span>
+                    </div>
+                </div>
+                <div class="questao-content">
+                    <p>Para fazer 4 bolos, são necessários 12 ovos. Quantos ovos serão necessários para fazer 7 bolos?</p>
+                    <div class="alternativas">
+                        <label class="alternativa">
+                            <input type="radio" name="q10" value="a">
+                            <span>A) 18 ovos</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q10" value="b">
+                            <span>B) 20 ovos</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q10" value="c">
+                            <span>C) 21 ovos</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q10" value="d">
+                            <span>D) 24 ovos</span>
+                        </label>
+                        <label class="alternativa">
+                            <input type="radio" name="q10" value="e">
+                            <span>E) 28 ovos</span>
+                        </label>
+                    </div>
+                    <button class="btn-confirmar" onclick="confirmarResposta(10, 'c')">Confirmar Resposta</button>
+                    <div class="feedback" id="feedback10"></div>
+                    <button class="btn-resposta" onclick="mostrarResposta(10)" style="display: none;">Ver Resposta</button>
+                    <div class="resposta-comentada" id="resposta10">
+                        <div class="gabarito">
+                            <strong>Gabarito: C) 21 ovos</strong>
+                        </div>
+                        <div class="explicacao">
+                            <h4>Resolução:</h4>
+                            <div class="passo">
+                                <strong>Passo 1:</strong> Identificar as grandezas<br>
+                                • Número de bolos e quantidade de ovos são diretamente proporcionais
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 2:</strong> Montar a regra de três<br>
+                                4 bolos → 12 ovos<br>
+                                7 bolos → x ovos
+                            </div>
+                            <div class="passo">
+                                <strong>Passo 3:</strong> Resolver a proporção<br>
+                                4/7 = 12/x<br>
+                                4x = 7 × 12<br>
+                                4x = 84<br>
+                                x = 84/4 = 21 ovos
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="contato">
+            <h3><i class="fas fa-graduation-cap"></i> Banca Exata</h3>
+            <p>Preparatório para concursos públicos</p>
+            <p>
+                <a href="https://wa.me/5579981287635" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp: (79) 98128-7635</a>
+                <a href="https://instagram.com/banca_exata" target="_blank"><i class="fab fa-instagram"></i> Instagram: @banca_exata</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function confirmarResposta(numero, respostaCorreta) {
+            const alternativas = document.querySelectorAll(`input[name="q${numero}"]`);
+            const feedback = document.getElementById(`feedback${numero}`);
+            const btnConfirmar = event.target;
+            const btnResposta = document.querySelector(`[onclick="mostrarResposta(${numero})"]`);
+            
+            let respostaSelecionada = null;
+            
+            // Verificar qual alternativa foi selecionada
+            alternativas.forEach(input => {
+                if (input.checked) {
+                    respostaSelecionada = input.value;
+                }
+            });
+            
+            if (!respostaSelecionada) {
+                feedback.innerHTML = '⚠️ Por favor, selecione uma alternativa antes de confirmar!';
+                feedback.className = 'feedback errado';
+                return;
+            }
+            
+            // Verificar se a resposta está correta
+            if (respostaSelecionada === respostaCorreta) {
+                feedback.innerHTML = '✅ Parabéns! Resposta correta!';
+                feedback.className = 'feedback correto';
+                btnConfirmar.style.display = 'none';
+                btnResposta.style.display = 'inline-block';
+            } else {
+                feedback.innerHTML = '❌ Resposta incorreta. Tente novamente ou veja a resolução!';
+                feedback.className = 'feedback errado';
+                btnResposta.style.display = 'inline-block';
+            }
+        }
+
+        function mostrarResposta(numero) {
+            const resposta = document.getElementById('resposta' + numero);
+            const botao = event.target;
+            
+            if (resposta.classList.contains('mostrar')) {
+                resposta.classList.remove('mostrar');
+                botao.textContent = 'Ver Resposta';
+            } else {
+                resposta.classList.add('mostrar');
+                botao.textContent = 'Ocultar Resposta';
+            }
+        }
+
+        // Adicionar efeitos visuais nas alternativas
+        document.addEventListener('DOMContentLoaded', function() {
+            const alternativas = document.querySelectorAll('.alternativa');
+            
+            alternativas.forEach(alt => {
+                alt.addEventListener('click', function() {
+                    // Remover seleção anterior do mesmo grupo
+                    const nome = this.querySelector('input').name;
+                    const grupo = document.querySelectorAll(`input[name="${nome}"]`);
+                    grupo.forEach(input => {
+                        input.closest('.alternativa').classList.remove('selecionada');
+                    });
+                    
+                    // Adicionar seleção atual
+                    this.classList.add('selecionada');
+                });
+            });
+        });
+
+        // Adicionar estilo para alternativa selecionada
+        const style = document.createElement('style');
+        style.textContent = `
+            .alternativa.selecionada {
+                border-color: var(--secondary-color) !important;
+                background: rgba(0, 191, 99, 0.1) !important;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
